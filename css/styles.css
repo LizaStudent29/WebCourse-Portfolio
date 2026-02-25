@@ -1,0 +1,453 @@
+/* ============================
+   БАЗА
+   ============================ */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #111;
+    background-color: #f7f9fc;
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ============================
+   СКРЫТАЯ ССЫЛКА К КОНТЕНТУ
+   ============================ */
+
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    padding: 8px 16px;
+    background-color: #1e5fcc;
+    color: #ffffff;
+    border-radius: 999px;
+    text-decoration: none;
+    z-index: 1000;
+}
+
+.skip-link:focus {
+    left: 16px;
+    top: 16px;
+    outline: 3px solid #ffffff;
+    outline-offset: 2px;
+}
+
+/* ============================
+   GRID-МАКЕТ (mobile-first)
+   ============================ */
+
+.page-grid {
+    min-height: 100vh;
+    display: grid;
+    gap: 24px;
+    padding: 16px;
+    max-width: 1200px;
+    margin: 0 auto;
+
+    grid-template-columns: 1fr;
+    grid-template-areas:
+        "header"
+        "hero"
+        "portfolio"
+        "about"
+        "contact"
+        "footer";
+}
+
+.site-header { grid-area: header; }
+.hero       { grid-area: hero; }
+.portfolio  { grid-area: portfolio; }
+.about      { grid-area: about; }
+.contact    { grid-area: contact; }
+.site-footer{ grid-area: footer; }
+
+/* На планшетах и выше — двухколоночная сетка */
+@media (min-width: 900px) {
+    .page-grid {
+        padding: 24px;
+        grid-template-columns: 1.4fr 1.1fr;
+        grid-template-areas:
+            "header header"
+            "hero hero"
+            "portfolio portfolio"
+            "about about"
+            "contact contact"
+            "footer footer";
+    }
+}
+
+/* ============================
+   ШАПКА
+   ============================ */
+
+.site-header {
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 16px 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.site-header__logo {
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.03em;
+    color: #1e5fcc;
+}
+
+.main-nav__list {
+    list-style: none;
+    display: flex;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+}
+
+/* фолбэк для старых браузеров без flex-gap */
+.main-nav__item + .main-nav__item {
+    margin-left: 16px;
+}
+
+.main-nav__link {
+    text-decoration: none;
+    color: #111;
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 6px 10px;
+    border-radius: 999px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.main-nav__link:hover {
+    background-color: #1e5fcc;
+    color: #ffffff;
+}
+
+/* ============================
+   ГЕРОЙ-СЕКЦИЯ
+   ============================ */
+
+.hero {
+    background: linear-gradient(135deg, #ffffff, #e1efff);
+    border-radius: 20px;
+    padding: 36px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero__content {
+    max-width: 560px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+}
+
+.hero h1 {
+    margin: 0;
+    font-size: clamp(2rem, 3vw + 1rem, 2.6rem);
+}
+
+.hero__subtitle {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #1e5fcc;
+}
+
+.hero__text {
+    margin: 8px 0 16px;
+    font-size: 1rem;
+    color: #333;
+}
+
+.hero__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    border-radius: 999px;
+    background-color: #1e5fcc;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    box-shadow: 0 8px 18px rgba(30, 95, 204, 0.35);
+    transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.hero__button:hover {
+    background-color: #17448c;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px rgba(23, 68, 140, 0.4);
+}
+
+/* ============================
+   ЗАГОЛОВКИ СЕКЦИЙ
+   ============================ */
+
+.section-title {
+    font-size: 1.5rem;
+    margin: 0 0 16px;
+    font-weight: 600;
+}
+
+/* ============================
+   ПОРТФОЛИО / ГАЛЕРЕЯ
+   ============================ */
+
+.portfolio {
+    background-color: transparent;
+}
+
+.portfolio__grid {
+    display: grid;
+    gap: 18px;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.project-card {
+    background-color: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.04);
+
+    display: flex;
+    flex-direction: column;
+}
+
+.project-card__thumb {
+    overflow: hidden;
+}
+
+.project-card__thumb img {
+    transition: transform 0.3s ease;
+}
+
+.project-card:hover .project-card__thumb img {
+    transform: scale(1.03);
+}
+
+.project-card__body {
+    padding: 14px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.project-card__title {
+    margin: 0;
+    font-size: 1.05rem;
+}
+
+.project-card__text {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #444;
+}
+
+/* ============================
+   ОБО МНЕ
+   ============================ */
+
+.about {
+    background-color: #ffffff;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.04);
+}
+
+.about__grid {
+    display: grid;
+    gap: 18px;
+}
+
+@media (min-width: 768px) {
+    .about__grid {
+        grid-template-columns: 3fr 2fr;
+        align-items: center;
+    }
+}
+
+.about__text p {
+    margin: 0 0 12px;
+    font-size: 0.98rem;
+    color: #333;
+}
+
+.about__photo img {
+    border-radius: 16px;
+    object-fit: cover;
+}
+
+/* ============================
+   КОНТАКТЫ / ФОРМА
+   ============================ */
+
+.contact {
+    background-color: #ffffff;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.04);
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.form-field--inline {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+}
+
+.contact-form label {
+    font-weight: 500;
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid #c2c8d4;
+    font-size: 0.95rem;
+    font-family: inherit;
+    resize: vertical;
+    background-color: #ffffff;
+}
+
+.contact-form input[type="text"]:focus,
+.contact-form input[type="email"]:focus,
+.contact-form textarea:focus {
+    border-color: #1e5fcc;
+    box-shadow: 0 0 0 2px rgba(30, 95, 204, 0.25);
+}
+
+.field-error {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #b72b2b;
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: opacity 0.2s ease, max-height 0.2s ease;
+}
+
+/* Показывать сообщение для невалидного поля
+   (браузерная валидация + aria-live) */
+.contact-form input:invalid + .field-error {
+    opacity: 1;
+    max-height: 40px;
+}
+
+.contact-form__submit {
+    align-self: flex-start;
+    padding: 10px 20px;
+    border-radius: 999px;
+    background-color: #1e5fcc;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(30, 95, 204, 0.35);
+    transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.contact-form__submit:hover {
+    background-color: #17448c;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px rgba(23, 68, 140, 0.4);
+}
+
+/* ============================
+   ФУТЕР
+   ============================ */
+
+.site-footer {
+    text-align: center;
+    padding: 18px 12px;
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.03);
+    font-size: 0.95rem;
+}
+
+.site-footer a {
+    color: #1e5fcc;
+    text-decoration: none;
+}
+
+.site-footer a:hover {
+    text-decoration: underline;
+}
+
+.site-footer__socials {
+    margin: 4px 0;
+}
+
+.site-footer__copy {
+    margin: 4px 0 0;
+    font-size: 0.85rem;
+    color: #777;
+}
+
+/* ============================
+   ФОКУС
+   ============================ */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #ff9f1c;
+    outline-offset: 2px;
+}
+
+/* ============================
+   АДАПТИВНЫЕ ДОПРАВКИ
+   ============================ */
+
+@media (max-width: 600px) {
+    .site-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .main-nav__list {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+    }
+}
